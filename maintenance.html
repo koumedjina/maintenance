@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Service indisponible</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-1:#EAF2FF;
+    --bg-2:#FDF1FB;
+    --bg-3:#FFF6E9;
+    --card:#FFFFFF;
+    --line:#ECEFF6;
+    --muted:#C7CDDE;
+    --violet:#7C5CFC;
+    --cyan:#22D3EE;
+    --orange:#FB923C;
+    --text-hi:#1E2230;
+    --text-lo:#6B7280;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html,body{height:100%;}
+
+  body{
+    background:
+      radial-gradient(circle at 12% 15%, var(--bg-1) 0%, transparent 45%),
+      radial-gradient(circle at 88% 20%, var(--bg-3) 0%, transparent 45%),
+      radial-gradient(circle at 50% 100%, var(--bg-2) 0%, transparent 55%),
+      #F7F9FC;
+    color:var(--text-hi);
+    font-family:'Inter', sans-serif;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    min-height:100vh;
+    padding:24px;
+  }
+
+  .device{
+    width:100%;
+    max-width:380px;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:28px;
+    padding:48px 32px 36px;
+    box-shadow:
+      0 30px 60px -25px rgba(76,90,140,0.28),
+      0 2px 6px rgba(76,90,140,0.06);
+    position:relative;
+    overflow:hidden;
+    text-align:center;
+    animation:fadeIn 0.4s ease;
+  }
+
+  @keyframes fadeIn{
+    from{ opacity:0; transform:translateY(8px); }
+    to{ opacity:1; transform:translateY(0); }
+  }
+
+  .eyebrow{
+    font-size:11px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--text-lo);
+    margin-bottom:28px;
+  }
+
+  .signal-wrap{
+    display:flex;
+    justify-content:center;
+    margin-bottom:30px;
+    height:84px;
+    align-items:flex-end;
+    position:relative;
+  }
+
+  .arc{ fill:none; stroke:var(--muted); stroke-width:5; stroke-linecap:round; }
+  .dot{ fill:var(--muted); }
+
+  .wrench-badge{
+    position:absolute;
+    bottom:-2px;
+    right:calc(50% - 52px);
+    width:36px; height:36px;
+    background:linear-gradient(180deg,#FFB066,var(--orange));
+    border:3px solid var(--card);
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow:0 6px 14px rgba(251,146,60,0.4);
+  }
+  .wrench-badge svg{ width:16px; height:16px; }
+
+  .status-pill{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    font-size:11px;
+    font-weight:600;
+    letter-spacing:0.04em;
+    text-transform:uppercase;
+    color:#C2660C;
+    background:#FFF1E2;
+    border:1px solid #FFE0BC;
+    padding:6px 12px;
+    border-radius:100px;
+    margin:0 auto 18px;
+    width:fit-content;
+  }
+  .status-pill .blink{
+    width:6px; height:6px; border-radius:50%;
+    background:var(--orange);
+    animation:blink 1.4s ease-in-out infinite;
+  }
+  @keyframes blink{ 0%,100%{opacity:1;} 50%{opacity:0.25;} }
+
+  h1{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:22px;
+    font-weight:600;
+    margin-bottom:10px;
+    letter-spacing:-0.01em;
+    color:var(--text-hi);
+  }
+
+  p.sub{
+    color:var(--text-lo);
+    font-size:14px;
+    line-height:1.55;
+    margin-bottom:34px;
+    padding:0 6px;
+  }
+
+  button{
+    font-family:'Inter', sans-serif;
+    width:100%;
+    border:none;
+    border-radius:14px;
+    padding:16px 18px;
+    font-size:15px;
+    font-weight:600;
+    cursor:pointer;
+    background:linear-gradient(180deg,#F8F9FD,#EFF1F8);
+    color:var(--text-hi);
+    border:1px solid var(--line);
+    transition:transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+  }
+  button:hover{ box-shadow:0 6px 16px -6px rgba(124,92,252,0.35); border-color:#D9DEF0; }
+  button:active{ transform:scale(0.98); }
+
+  .back-icon{ width:18px; height:18px; flex-shrink:0; stroke:var(--violet); }
+
+  footer{
+    text-align:center;
+    font-size:11px;
+    color:#A8AEC2;
+    margin-top:26px;
+    letter-spacing:0.02em;
+  }
+</style>
+</head>
+<body>
+
+  <div class="device">
+    <div class="eyebrow">Portail Wi-Fi</div>
+
+    <div class="signal-wrap">
+      <svg width="120" height="84" viewBox="0 0 120 84">
+        <defs>
+          <linearGradient id="sigGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="var(--violet)"/>
+            <stop offset="100%" stop-color="var(--cyan)"/>
+          </linearGradient>
+        </defs>
+        <path class="arc" d="M 20 78 A 56 56 0 0 1 100 78"/>
+        <path class="arc" d="M 32 78 A 40 40 0 0 1 88 78"/>
+        <path class="arc" d="M 46 78 A 22 22 0 0 1 74 78"/>
+        <circle class="dot" cx="60" cy="78" r="5"/>
+      </svg>
+      <div class="wrench-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.77z"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="status-pill"><span class="blink"></span>Maintenance en cours</div>
+
+    <h1>Service indisponible</h1>
+    <p class="sub">Ce service est en maintenance pour le moment.<br>Veuillez revenir plus tard.</p>
+
+    <button onclick="window.history.back()">
+      <svg class="back-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="19" y1="12" x2="5" y2="12"/>
+        <polyline points="12 19 5 12 12 5"/>
+      </svg>
+      Retour
+    </button>
+
+    <footer>Réseau sécurisé · Paiement protégé</footer>
+  </div>
+
+</body>
+</html>
